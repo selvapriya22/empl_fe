@@ -12,7 +12,7 @@ const Add = () => {
   });
 
   const onDesignationSelect = (designation) => {
-    setSingleData({ ...singleData, employeeDesignation: designation });
+    setEmployeeData({ ...employeeData, employeeDesignation: designation });
   };
 
   const onAddClick = async () => {
@@ -103,9 +103,9 @@ const Add = () => {
               onChange={(e) => onDesignationSelect(e.target.value)}
             >
               {designationType.designationTypes.map((eachData, index) => (
-                <option value="eachData" key={index}>
-                  {" "}
-                  {eachData}{" "}
+                <option value={eachData} key={index}>
+                  
+                  {eachData}
                 </option>
               ))}
             </select>
