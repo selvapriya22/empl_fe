@@ -6,7 +6,12 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
+import designationType from "../src/assets/designationType.json"
 
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Select from '@mui/material/Select';
 
 const Display = () => {
   const [empData, setEmpData] = useState([]);
@@ -26,9 +31,15 @@ const Display = () => {
     getData();
   }, []);
 
+  const onDesignationSelect = (designation) => {
+    setSingleData({ ...singleData, employeeDesignation: designation });
+  };
+
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("https://empl-be.onrender.com/employeeDatas");
+      let apiResponse = await axios.get(
+        "https://empl-be.onrender.com/employeeDatas",
+      );
       if (apiResponse.status == 200) {
         setEmpData(apiResponse.data);
       } else {
@@ -73,23 +84,24 @@ const Display = () => {
     }
   };
 
-
-  const onEditClick=async()=>{
-  try {
-    let apiResponse=await axios.put(`https://empl-be.onrender.com/employeeDatas/${singleData.id}`,singleData)
-    if(apiResponse.status==200){
-     toast.success("Successfully edited")
-     setOpen(false)
-     getData()
-    }else{
-         toast.error("API call failed, failed to edit"); 
-    }
-    
-  } catch (error) {
-    console.log(error);
+  const onEditClick = async () => {
+    try {
+      let apiResponse = await axios.put(
+        `https://empl-be.onrender.com/employeeDatas/${singleData.id}`,
+        singleData,
+      );
+      if (apiResponse.status == 200) {
+        toast.success("Successfully edited");
+        setOpen(false);
+        getData();
+      } else {
+        toast.error("API call failed, failed to edit");
+      }
+    } catch (error) {
+      console.log(error);
       toast.error("API call failed");
-  }
-  }
+    }
+  };
 
   return (
     <>
@@ -166,11 +178,12 @@ const Display = () => {
             <Typography sx={{ mt: 2 }}>Employee Name:</Typography>
             <TextField
               sx={{ width: "65%" }}
-            
               label="Employee Name"
               variant="outlined"
               value={singleData.employeeName}
-              onChange={(e)=>setSingleData({...singleData,employeeName:(e.target.value)})}
+              onChange={(e) =>
+                setSingleData({ ...singleData, employeeName: e.target.value })
+              }
             />
           </Box>
 
@@ -178,11 +191,12 @@ const Display = () => {
             <Typography sx={{ mt: 2 }}>Employee Salary:</Typography>
             <TextField
               sx={{ width: "65%" }}
-              
               label="Employee Salary"
               variant="outlined"
-               value={singleData.employeeSalary}
-              onChange={(e)=>setSingleData({...singleData,employeeSalary:(e.target.value)})}
+              value={singleData.employeeSalary}
+              onChange={(e) =>
+                setSingleData({ ...singleData, employeeSalary: e.target.value })
+              }
             />
           </Box>
 
@@ -190,27 +204,44 @@ const Display = () => {
             <Typography sx={{ mt: 2 }}>Employee Id:</Typography>
             <TextField
               sx={{ width: "65%" }}
-             
               label="Employee Id"
               variant="outlined"
               value={singleData.employeeId}
-              onChange={(e)=>setSingleData({...singleData,employeeId:(e.target.value)})}
+              onChange={(e) =>
+                setSingleData({ ...singleData, employeeId: e.target.value })
+              }
             />
           </Box>
 
           <Box sx={{ display: "flex", justifyContent: "space-evenly", mb: 5 }}>
             <Typography sx={{ mt: 2 }}>Employee Designation:</Typography>
-            <TextField
-              sx={{ width: "65%" }}
-              
-              label="Employee Designation"
-              variant="outlined"
-              value={singleData.employeeDesignation}
-              onChange={(e)=>setSingleData({...singleData,employeeDesignation:(e.target.value)})}
-            />
+             <FormControl fullWidth>
+        <InputLabel id="demo-simple-select-label">Designation</InputLabel>
+        <Select
+          labelId="demo-simple-select-label"
+          id="demo-simple-select"
+     
+          label="Designation"
+          value={singleData.employeeDesignation}
+          onChange={(e)=>onDesignationSelect(e.target.value)}
+ 
+        >
+        {
+          designationType.designationTypes.map((eachData,index)=>(
+              <MenuItem value={eachData} key={index}>{eachData}</MenuItem>
+          ))
+        }
+         
+        </Select>
+      </FormControl>
           </Box>
 
-          <Button onClick={onEditClick} style={{ paddingLeft: "250px", fontSize: 20 }}>EDIT</Button>
+          <Button
+            onClick={onEditClick}
+            style={{ paddingLeft: "250px", fontSize: 20 }}
+          >
+            EDIT
+          </Button>
         </Box>
       </Modal>
     </>

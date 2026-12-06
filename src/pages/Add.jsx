@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
+import designationType from "../src/assets/designationType.json";
 
 const Add = () => {
   const [employeeData, setEmployeeData] = useState({
@@ -9,6 +10,10 @@ const Add = () => {
     employeeId: "",
     employeeDesignation: "",
   });
+
+  const onDesignationSelect = (designation) => {
+    setSingleData({ ...singleData, employeeDesignation: designation });
+  };
 
   const onAddClick = async () => {
     try {
@@ -24,15 +29,15 @@ const Add = () => {
           "https://empl-be.onrender.com/employeeDatas",
           employeeData,
         );
-      
+
         if (apiResponse.status == 201) {
           toast.success("Data added successfully");
-            setEmployeeData({
-          employeeName: "",
-          employeeSalary: "",
-          employeeId: "",
-          employeeDesignation: "",
-        });
+          setEmployeeData({
+            employeeName: "",
+            employeeSalary: "",
+            employeeId: "",
+            employeeDesignation: "",
+          });
         } else {
           toast.error("API call failed, cannot addd data");
         }
@@ -91,17 +96,19 @@ const Add = () => {
           </div>
           <div className="mb-10">
             <label htmlFor="">Employee Designation: </label>
-            <input
+            <select
+              name=""
+              id=""
               value={employeeData.employeeDesignation}
-              onChange={(e) =>
-                setEmployeeData({
-                  ...employeeData,
-                  employeeDesignation: e.target.value,
-                })
-              }
-              className="border border-blue-800 rounded-lg"
-              type="text"
-            />
+              onChange={(e) => onDesignationSelect(e.target.value)}
+            >
+              {designationType.designationTypes.map((eachData, index) => (
+                <option value="eachData" key={index}>
+                  {" "}
+                  {eachData}{" "}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="mt-10">
             <button
