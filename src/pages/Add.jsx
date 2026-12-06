@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import designationType from "src/assets/designationType.json";
+import designationType from "../assets/designationType.json";
 
 const Add = () => {
   const [employeeData, setEmployeeData] = useState({
