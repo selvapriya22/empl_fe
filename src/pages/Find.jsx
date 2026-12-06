@@ -12,7 +12,7 @@ const Find = () => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("https://empl-be.onrender.com");
+      let apiResponse = await axios.get("https://empl-be.onrender.com/employeeDatas");
       if (apiResponse.status == 200) {
         setEData(apiResponse.data);
         setDummyData(apiResponse.data);

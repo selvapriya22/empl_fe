@@ -28,7 +28,7 @@ const Display = () => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("https://empl-be.onrender.com");
+      let apiResponse = await axios.get("https://empl-be.onrender.com/employeeDatas");
       if (apiResponse.status == 200) {
         setEmpData(apiResponse.data);
       } else {
@@ -43,7 +43,7 @@ const Display = () => {
   const onDeleteClick = async (id) => {
     try {
       let apiResponse = await axios.delete(
-        `https://empl-be.onrender.com/${id}`,
+        `https://empl-be.onrender.com/employeeDatas/${id}`,
       );
       if (apiResponse.status == 200) {
         toast.success("Successfully deleted");
@@ -60,7 +60,7 @@ const Display = () => {
   const getSingleData = async (id) => {
     try {
       let apiResponse = await axios(
-        `https://empl-be.onrender.com/${id}`,
+        `https://empl-be.onrender.com/employeeDatas/${id}`,
       );
       if (apiResponse.status == 200) {
         setSingleData(apiResponse.data);
@@ -76,7 +76,7 @@ const Display = () => {
 
   const onEditClick=async()=>{
   try {
-    let apiResponse=await axios.put(`https://empl-be.onrender.com/${singleData.id}`,singleData)
+    let apiResponse=await axios.put(`https://empl-be.onrender.com/employeeDatas/${singleData.id}`,singleData)
     if(apiResponse.status==200){
      toast.success("Successfully edited")
      setOpen(false)

@@ -21,7 +21,7 @@ const Add = () => {
         toast.error("Please fill the form");
       } else {
         let apiResponse = await axios.post(
-          "https://empl-be.onrender.com",
+          "https://empl-be.onrender.com/employeeDatas",
           employeeData,
         );
       
