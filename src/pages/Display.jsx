@@ -6,12 +6,12 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
-import designationType from "../src/assets/designationType.json"
+import designationType from "../assets/designationType.json";
 
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
 
 const Display = () => {
   const [empData, setEmpData] = useState([]);
@@ -215,25 +215,22 @@ const Display = () => {
 
           <Box sx={{ display: "flex", justifyContent: "space-evenly", mb: 5 }}>
             <Typography sx={{ mt: 2 }}>Employee Designation:</Typography>
-             <FormControl fullWidth>
-        <InputLabel id="demo-simple-select-label">Designation</InputLabel>
-        <Select
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
-     
-          label="Designation"
-          value={singleData.employeeDesignation}
-          onChange={(e)=>onDesignationSelect(e.target.value)}
- 
-        >
-        {
-          designationType.designationTypes.map((eachData,index)=>(
-              <MenuItem value={eachData} key={index}>{eachData}</MenuItem>
-          ))
-        }
-         
-        </Select>
-      </FormControl>
+            <FormControl fullWidth>
+              <InputLabel id="demo-simple-select-label">Designation</InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                label="Designation"
+                value={singleData.employeeDesignation}
+                onChange={(e) => onDesignationSelect(e.target.value)}
+              >
+                {designationType.designationTypes.map((eachData, index) => (
+                  <MenuItem value={eachData} key={index}>
+                    {eachData}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Box>
 
           <Button

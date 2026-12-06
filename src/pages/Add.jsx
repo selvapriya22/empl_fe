@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import designationType from "../src/assets/designationType.json";
+import designationType from "src/assets/designationType.json";
 
 const Add = () => {
   const [employeeData, setEmployeeData] = useState({
@@ -104,7 +104,6 @@ const Add = () => {
             >
               {designationType.designationTypes.map((eachData, index) => (
                 <option value={eachData} key={index}>
-                  
                   {eachData}
                 </option>
               ))}
